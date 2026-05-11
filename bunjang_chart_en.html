@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunjang × Chart Partnership Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f5;
+    --orange: #FF5C00;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #2a2a2a;
+    --gray-text: #ccc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .nav-tag {
+    font-size: 12px;
+    color: var(--gray-text);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+
+  /* HERO */
+  .hero { background: var(--black); overflow: hidden; }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 260px);
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 8px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title em { font-style: normal; color: var(--orange); }
+
+  .hero-sub {
+    max-width: 600px;
+    font-weight: 300;
+    margin-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-sub-lead {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub-line {
+    font-size: 17px;
+    color: var(--gray-text);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-sub-brand {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-top: 6px;
+  }
+
+  .hero-from {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-from .divider {
+    width: 40px; height: 1px;
+    background: var(--orange);
+  }
+
+  .hero-from span {
+    font-size: 13px;
+    color: var(--gray-text);
+    letter-spacing: 1px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--gray-text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line { width: 40px; height: 1px; background: var(--gray-text); }
+
+  /* SHARED */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 64px;
+  }
+
+  /* STATS */
+  .stats-section {
+    background: var(--gray-dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .stat-card {
+    background: var(--gray-mid);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .stat-num span { color: var(--orange); font-size: 0.7em; }
+
+  .stat-label {
+    font-size: 15px;
+    color: var(--gray-text);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .tag-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,92,0,0.4);
+    color: var(--orange);
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  /* PROBLEM */
+  .problem-section { background: var(--black); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .problem-card { background: var(--gray-dark); padding: 48px 40px; }
+  .problem-card.highlight { background: var(--orange); }
+  .problem-card.highlight .problem-card-title,
+  .problem-card.highlight .problem-card-desc { color: white; }
+
+  .problem-card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .problem-card.highlight .problem-card-tag { color: rgba(255,255,255,0.7); }
+
+  .problem-card-title {
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .problem-card-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--gray-text);
+    font-weight: 300;
+  }
+
+  .problem-card.highlight .problem-card-desc { color: rgba(255,255,255,0.9); }
+
+  /* DATA */
+  .data-section { background: var(--gray-dark); }
+
+  .data-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .data-list { display: flex; flex-direction: column; gap: 3px; }
+
+  .data-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--gray-mid);
+    padding: 24px 28px;
+  }
+
+  .data-item-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,92,0,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .data-item-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+
+  .data-item-text span {
+    font-size: 14px;
+    color: var(--gray-text);
+    font-weight: 300;
+  }
+
+  .data-proof { display: flex; flex-direction: column; gap: 24px; }
+
+  .proof-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .proof-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+  }
+
+  .proof-big span { color: var(--orange); }
+
+  .proof-sub {
+    font-size: 13px;
+    color: var(--gray-text);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .proof-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.06); }
+
+  /* GAP */
+  .gap-section { background: var(--black); }
+
+  .gap-visual {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+
+  .gap-col { background: var(--gray-dark); padding: 40px 36px; }
+  .gap-col.right { background: var(--orange); }
+
+  .gap-col-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    margin-bottom: 20px;
+  }
+
+  .gap-col.right .gap-col-tag { color: rgba(255,255,255,0.7); }
+
+  .gap-col-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+    color: var(--white);
+  }
+
+  .gap-col.right .gap-col-title { color: white; }
+
+  .gap-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .gap-list li {
+    font-size: 15px;
+    color: var(--gray-text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .gap-col.right .gap-list li { color: rgba(255,255,255,0.9); }
+  .gap-list li::before { content: '—'; color: var(--orange); flex-shrink: 0; margin-top: 1px; }
+  .gap-col.right .gap-list li::before { color: rgba(255,255,255,0.5); }
+
+  .gap-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 24px;
+  }
+
+  /* PROOF */
+  .proof-section { background: var(--gray-dark); }
+
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+
+  .campaign-card { background: var(--gray-mid); padding: 40px 36px; }
+
+  .campaign-card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .campaign-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .campaign-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .campaign-metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .campaign-metric-num span { color: var(--orange); }
+
+  .campaign-metric-label {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* STEPS */
+  .proposal-section { background: var(--black); }
+
+  .proposal-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .step-card { background: var(--gray-dark); padding: 40px 32px; }
+  .step-card.active { background: var(--orange); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+    color: var(--white);
+  }
+
+  .step-card.active .step-num { color: rgba(255,255,255,0.15); }
+  .step-card.active .step-title { color: white; }
+  .step-card.active .step-desc { color: rgba(255,255,255,0.85); }
+
+  .step-desc {
+    font-size: 15px;
+    color: var(--gray-text);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--gray-dark);
+    min-height: 60vh;
+    text-align: center;
+    align-items: center;
+  }
+
+  .cta-title {
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .cta-title em { font-style: normal; color: var(--orange); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--gray-text);
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .cta-contact { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cta-name { font-size: 18px; font-weight: 600; color: var(--white); }
+  .cta-info { font-size: 14px; color: var(--gray-text); font-weight: 300; }
+  .cta-info a { color: var(--orange); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">B</div>
+    <span>Bunjang × Chart Partnership</span>
+  </div>
+  <span class="nav-tag">Global BD · 2026</span>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="hero-bg-text">KPOP</div>
+  <div class="hero-label">Partnership Proposal · 2026</div>
+  <h1 class="hero-title">
+    Fan Commerce.<br>
+    The Signal Charts<br>
+    <em>Haven't Captured.</em>
+  </h1>
+  <p class="hero-sub">
+    <span class="hero-sub-lead">Official releases are only the beginning.</span>
+    <span class="hero-sub-line">K-POP fandom culture runs on secondary transactions —</span>
+    <span class="hero-sub-line">fan-made goods, photocard trades, self-organized commerce.</span>
+    <span class="hero-sub-brand">No chart reflects this. Bunjang does.</span>
+  </p>
+  <div class="hero-from">
+    <div class="divider"></div>
+    <span>Bunjang Global BD · Hyukjin Dano Moon</span>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- 2. PLATFORM STATS -->
+<section class="stats-section">
+  <div class="section-label">Platform Scale</div>
+  <h2 class="section-title">Korea's #1 Transaction-Based<br>Recommerce Platform.</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">7.2<span>M</span></div>
+      <div class="stat-label">Monthly Active Users<br>Korea's #1 Recommerce Platform</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3.6<span>M</span></div>
+      <div class="stat-label">Global MAU<br>Bunjang Global · 220+ Countries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">23<span>M</span></div>
+      <div class="stat-label">Registered Users<br>Largest C2C Community in Korea</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Escrow-Based Transactions<br>Full platform transition since Aug 2024</div>
+    </div>
+  </div>
+  <div class="tag-row">
+    <span class="tag">K-POP Merch & Photocards</span>
+    <span class="tag">Fan-Made Goods</span>
+    <span class="tag">100% Escrow-Protected</span>
+    <span class="tag">Korea Sellers · Global Buyers</span>
+  </div>
+</section>
+
+<!-- 3. THE GAP -->
+<section class="problem-section">
+  <div class="section-label">The Gap</div>
+  <h2 class="section-title">Charts measure what labels release.<br>Not what fandoms create.</h2>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-card-tag">What Charts Currently Measure</div>
+      <h3 class="problem-card-title">Official Releases.<br>First-Party Transactions.</h3>
+      <p class="problem-card-desc">Existing chart infrastructure — streaming, downloads, album shipments — is engineered around label-released, officially distributed product. It captures what the industry produces, not what fandoms build around it.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-tag">What Charts Miss</div>
+      <h3 class="problem-card-title">The Secondary Economy<br>Fandoms Self-Organize.</h3>
+      <p class="problem-card-desc">K-POP fandom culture extends well beyond first purchases. Fans trade photocards, create and sell fan-made goods, and drive secondary market activity at scale — a self-sustaining economic layer no chart currently indexes.</p>
+    </div>
+    <div class="problem-card highlight">
+      <div class="problem-card-tag">Bunjang's Unique Position</div>
+      <h3 class="problem-card-title">Where Fandom Culture<br>Becomes Transaction Data</h3>
+      <p class="problem-card-desc">Bunjang is where K-POP fandom activity materializes as commerce — unofficial goods, photocard exchanges, fan-created products. This isn't resale noise. It's a direct readout of fandom engagement intensity, captured at the transaction level.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-tag">The Data Advantage</div>
+      <h3 class="problem-card-title">Domestic Depth +<br>Global Reach</h3>
+      <p class="problem-card-desc">Through Bunjang's domestic platform and Global Bunjang, this fandom commerce signal is captured across both Korean and international users — giving a complete cross-border picture of how K-POP fandom culture actually moves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DATA CREDIBILITY -->
+<section class="data-section">
+  <div class="section-label">Data Credibility</div>
+  <h2 class="section-title">100% Escrow-Based.<br>Every transaction. No exceptions.</h2>
+  <div class="data-visual">
+    <div class="data-list">
+      <div class="data-item">
+        <div class="data-item-icon">🔐</div>
+        <div class="data-item-text">
+          <strong>100% Escrow-Based Transactions</strong>
+          <span>Since August 2024, all transactions on Bunjang are processed through escrow — funds held in trust until delivery is confirmed by the buyer</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">📊</div>
+        <div class="data-item-text">
+          <strong>Settlement-Confirmed Data Only</strong>
+          <span>Data is recorded exclusively upon full transaction settlement — excluding browsing, cart abandonment, and any unconfirmed activity</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">🌏</div>
+        <div class="data-item-text">
+          <strong>Domestic Seller Network</strong>
+          <span>All listings originate from verified Korean sellers — ensuring consistent supply-side provenance across every transaction record</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">🛡️</div>
+        <div class="data-item-text">
+          <strong>Proprietary Fraud Detection</strong>
+          <span>Platform-level monitoring systems continuously audit transaction integrity and suppress anomalous activity at scale</span>
+        </div>
+      </div>
+    </div>
+    <div class="data-proof">
+      <div>
+        <div class="proof-title">Global Voting Campaign</div>
+        <div class="proof-big">2.9<span>M</span></div>
+        <div class="proof-sub">Total votes — 14 days, 222 countries<br>Quantified proof of Bunjang's global fandom mobilization capacity</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div>
+        <div class="proof-title">Single Campaign Reach</div>
+        <div class="proof-big">7<span>M+</span></div>
+        <div class="proof-sub">Unique visitors within one campaign window<br>Institutional-scale K-POP fandom traffic, demonstrated</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div>
+        <div class="proof-title">Countries Engaged</div>
+        <div class="proof-big">222</div>
+        <div class="proof-sub">Global fans consistently identify Bunjang<br>as the definitive K-POP commerce destination</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PARTNERSHIP VALUE -->
+<section class="gap-section">
+  <div class="section-label">Partnership Value</div>
+  <h2 class="section-title">Bunjang's contribution.<br>The chart's strategic gain.</h2>
+  <div class="gap-visual">
+    <div class="gap-col">
+      <div class="gap-col-tag">Bunjang Provides</div>
+      <div class="gap-col-title">Fan Commerce Transaction Data</div>
+      <ul class="gap-list">
+        <li>Comprehensive K-POP album, photocard & fan goods transaction records</li>
+        <li>Artist-level demand analytics, segmented by time period and geography</li>
+        <li>International buyer data spanning 220+ countries via Bunjang Global</li>
+        <li>100% escrow-settled transaction dataset — no proxies, no estimates</li>
+        <li>Q1 2026 Global GMV ₩6.69B · YoY +122%</li>
+      </ul>
+    </div>
+    <div class="gap-arrow">→</div>
+    <div class="gap-col right">
+      <div class="gap-col-tag">Chart Partners Gain</div>
+      <div class="gap-col-title">A Structurally Differentiated Signal</div>
+      <ul class="gap-list">
+        <li>Fan commerce layer added beyond streaming-only measurement</li>
+        <li>Proprietary data foundation for a differentiated chart product</li>
+        <li>Elevated chart authority within the global K-POP fandom</li>
+        <li>Leading-indicator visibility into K-POP market demand</li>
+        <li>Strategic entry point into the fandom commerce ecosystem</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CAMPAIGN PROOF -->
+<section class="proof-section">
+  <div class="section-label">Proven Track Record</div>
+  <h2 class="section-title">Global fandom mobilization.<br>Institutional-scale execution.</h2>
+  <div class="campaign-grid">
+    <div class="campaign-card">
+      <div class="campaign-card-tag">Global Voting Campaign</div>
+      <div class="campaign-card-title">Artist of the Year 2025<br>Global Fan Vote</div>
+      <div class="campaign-metrics">
+        <div>
+          <div class="campaign-metric-num">2.9<span>M</span></div>
+          <div class="campaign-metric-label">Total Votes Cast</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">7<span>M+</span></div>
+          <div class="campaign-metric-label">Unique Visitors</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">14<span>D</span></div>
+          <div class="campaign-metric-label">Campaign Window</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">222</div>
+          <div class="campaign-metric-label">Countries Represented</div>
+        </div>
+      </div>
+    </div>
+    <div class="campaign-card">
+      <div class="campaign-card-tag">Global Promotion</div>
+      <div class="campaign-card-title">Fan Drop Event &<br>Global Bunjang Activation</div>
+      <div class="campaign-metrics">
+        <div>
+          <div class="campaign-metric-num">89<span>+</span></div>
+          <div class="campaign-metric-label">Countries</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">2,900<span>+</span></div>
+          <div class="campaign-metric-label">Fan Participants</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">85<span>%</span></div>
+          <div class="campaign-metric-label">Avg. Sell-Through Rate</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">22<span>s</span></div>
+          <div class="campaign-metric-label">Time-to-Sale, Premium Item</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. NEXT STEPS -->
+<section class="proposal-section">
+  <div class="section-label">Next Steps</div>
+  <h2 class="section-title">A structured path<br>to partnership</h2>
+  <div class="proposal-steps">
+    <div class="step-card active">
+      <div class="step-num">01</div>
+      <div class="step-title">Alignment — Strategic Scoping</div>
+      <div class="step-desc">A focused 30-minute session to assess strategic fit, evaluate data applicability, and establish a shared understanding of objectives. Low-friction entry point with high signal value.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Pilot — Signal Validation</div>
+      <div class="step-desc">Define data parameters jointly and execute a structured pilot. Validate signal quality, surface actionable insights, and calibrate collaboration scope based on real outcomes.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Partnership — Framework Design</div>
+      <div class="step-desc">Translate validated pilot findings into a formal partnership structure — architected for mutual value creation, operational scalability, and long-term strategic alignment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="cta-section">
+  <div class="section-label">Let's Talk</div>
+  <h2 class="cta-title">
+    Closer to fans.<br>
+    <em>Closer to the market.</em><br>
+    A proposal from Bunjang.
+  </h2>
+  <p class="cta-sub">
+    Fan spending is the most direct indicator of artist market value.<br>
+    Bunjang holds the transaction data to make that signal measurable.<br>
+    We welcome a conversation at your earliest convenience.
+  </p>
+  <div class="cta-contact">
+    <div class="cta-name">Hyukjin Dano Moon · 문혁진</div>
+    <div class="cta-info">Team Lead, Global Business Development · Bunjang</div>
+    <div class="cta-info">
+      <a href="mailto:dano.moon@bunjang.co.kr">dano.moon@bunjang.co.kr</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

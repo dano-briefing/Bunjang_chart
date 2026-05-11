@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>번개장터 × 차트 파트너십 제안</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f5;
+    --orange: #FF5C00;
+    --orange-light: #FF7A2E;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #2a2a2a;
+    --gray-text: #ccc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-logo .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .nav-tag {
+    font-size: 12px;
+    color: var(--gray-text);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+
+  /* SECTION 1 — HERO */
+  .hero {
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 260px);
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 8px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--gray-text);
+    line-height: 1.8;
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-sub-lead {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub-line {
+    font-size: 17px;
+    color: var(--gray-text);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-sub-brand {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-top: 6px;
+  }
+
+  .hero-from {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-from .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero-from span {
+    font-size: 13px;
+    color: var(--gray-text);
+    letter-spacing: 1px;
+  }
+
+  /* SECTION 2 — STATS */
+  .stats-section {
+    background: var(--gray-dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 64px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 64px;
+  }
+
+  .stat-card {
+    background: var(--gray-mid);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .stat-num span {
+    color: var(--orange);
+    font-size: 0.7em;
+  }
+
+  .stat-label {
+    font-size: 15px;
+    color: var(--gray-text);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* SECTION 3 — PROBLEM */
+  .problem-section {
+    background: var(--black);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 0;
+  }
+
+  .problem-card {
+    background: var(--gray-dark);
+    padding: 48px 40px;
+  }
+
+  .problem-card.highlight {
+    background: var(--orange);
+  }
+
+  .problem-card.highlight .problem-card-title,
+  .problem-card.highlight .problem-card-desc {
+    color: white;
+  }
+
+  .problem-card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .problem-card.highlight .problem-card-tag {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .problem-card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .problem-card-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--gray-text);
+    font-weight: 300;
+  }
+
+  /* SECTION 4 — DATA */
+  .data-section {
+    background: var(--gray-dark);
+  }
+
+  .data-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 16px;
+  }
+
+  .data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .data-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--gray-mid);
+    padding: 24px 28px;
+  }
+
+  .data-item-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,92,0,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .data-item-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+
+  .data-item-text span {
+    font-size: 14px;
+    color: var(--gray-text);
+    font-weight: 300;
+  }
+
+  .data-proof {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .proof-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .proof-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+  }
+
+  .proof-big span { color: var(--orange); }
+
+  .proof-sub {
+    font-size: 13px;
+    color: var(--gray-text);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .proof-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* SECTION 5 — GAP */
+  .gap-section {
+    background: var(--black);
+  }
+
+  .gap-visual {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .gap-col {
+    background: var(--gray-dark);
+    padding: 40px 36px;
+  }
+
+  .gap-col.right {
+    background: var(--orange);
+  }
+
+  .gap-col-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    margin-bottom: 20px;
+  }
+
+  .gap-col.right .gap-col-tag { color: rgba(255,255,255,0.7); }
+
+  .gap-col-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .gap-col.right .gap-col-title { color: white; }
+
+  .gap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gap-list li {
+    font-size: 15px;
+    color: var(--gray-text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .gap-col.right .gap-list li { color: rgba(255,255,255,0.85); }
+
+  .gap-list li::before {
+    content: '—';
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .gap-col.right .gap-list li::before { color: rgba(255,255,255,0.5); }
+
+  .gap-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 24px;
+  }
+
+  /* SECTION 6 — CAMPAIGN PROOF */
+  .proof-section {
+    background: var(--gray-dark);
+  }
+
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-top: 16px;
+  }
+
+  .campaign-card {
+    background: var(--gray-mid);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .campaign-card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .campaign-card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .campaign-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .campaign-metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .campaign-metric-num span { color: var(--orange); }
+
+  .campaign-metric-label {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* SECTION 7 — PROPOSAL */
+  .proposal-section {
+    background: var(--black);
+  }
+
+  .proposal-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 16px;
+  }
+
+  .step-card {
+    background: var(--gray-dark);
+    padding: 40px 32px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .step-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .step-desc {
+    font-size: 15px;
+    color: var(--gray-text);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .step-card.active {
+    background: var(--orange);
+  }
+
+  .step-card.active .step-num { color: rgba(255,255,255,0.15); }
+  .step-card.active .step-title { color: white; }
+  .step-card.active .step-desc { color: rgba(255,255,255,0.8); }
+
+  /* SECTION 8 — CTA */
+  .cta-section {
+    background: var(--gray-dark);
+    min-height: 60vh;
+    text-align: center;
+    align-items: center;
+  }
+
+  .cta-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--gray-text);
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .cta-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cta-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .cta-info {
+    font-size: 14px;
+    color: var(--gray-text);
+    font-weight: 300;
+  }
+
+  .cta-info a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--gray-text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gray-text);
+  }
+
+  /* UTILITIES */
+  .orange { color: var(--orange); }
+  .tag-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,92,0,0.4);
+    color: var(--orange);
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">B</div>
+    <span>번개장터 × 차트 파트너십</span>
+  </div>
+  <span class="nav-tag">Global BD · 2026</span>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="hero-bg-text">KPOP</div>
+  <div class="hero-label">Partnership Proposal · 2026</div>
+  <h1 class="hero-title">
+    팬덤이 소비하는 방식,<br>
+    차트가 <em>담지 못한</em><br>
+    영역이 있습니다.
+  </h1>
+  <p class="hero-sub">
+    <span class="hero-sub-lead">스트리밍과 다운로드, 그 너머.</span>
+    <span class="hero-sub-line">전 세계 팬덤이 실제로 돈을 쓰는 방식을</span>
+    <span class="hero-sub-line">데이터로 가진 플랫폼이 있습니다.</span>
+    <span class="hero-sub-line hero-sub-brand">번개장터입니다.</span>
+  </p>
+  <div class="hero-from">
+    <div class="divider"></div>
+    <span>번개장터 Global BD · 문혁진 팀장</span>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- 2. PLATFORM STATS -->
+<section class="stats-section">
+  <div class="section-label">Platform Scale</div>
+  <h2 class="section-title">번개장터가<br>어떤 플랫폼인가</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">720<span>만</span></div>
+      <div class="stat-label">국내 월간 활성 사용자<br>국내 최대 C2C 플랫폼</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">360<span>만</span></div>
+      <div class="stat-label">글로벌 MAU<br>Global Bunjang</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">220<span>+</span></div>
+      <div class="stat-label">서비스 국가 수<br>해외 팬덤 직접 구매 구조</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2300<span>만</span></div>
+      <div class="stat-label">누적 가입자<br>국내 최대 중고 거래 커뮤니티</div>
+    </div>
+  </div>
+  <div class="tag-row">
+    <span class="tag">K-POP 스타굿즈</span>
+    <span class="tag">앨범 · 포카</span>
+    <span class="tag">안전결제 기반 실거래</span>
+    <span class="tag">국내 판매자 · 글로벌 구매자</span>
+  </div>
+</section>
+
+<!-- 3. PROBLEM -->
+<section class="problem-section">
+  <div class="section-label">The Gap</div>
+  <h2 class="section-title">차트가 포착하지 못하는<br>팬덤 소비가 있다</h2>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-card-tag">현재 차트의 한계</div>
+      <h3 class="problem-card-title">스트리밍 · 다운로드<br>중심 집계 구조</h3>
+      <p class="problem-card-desc">현재 음원 차트는 디지털 스트리밍과 다운로드 중심으로 집계됩니다. 팬덤이 앨범과 굿즈를 구매하며 아티스트에게 보내는 실질적 소비 행위는 어떤 차트에도 반영되지 않습니다.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-tag">음반 차트의 한계</div>
+      <h3 class="problem-card-title">음반 판매는 집계되나<br>굿즈는 공백</h3>
+      <p class="problem-card-desc">음반 판매량 기반 차트는 존재합니다. 그러나 포카, 공식 굿즈, 아티스트 관련 아이템 전반의 팬덤 소비를 반영하는 차트는 아직 없습니다. 이것이 공백입니다.</p>
+    </div>
+    <div class="problem-card highlight">
+      <div class="problem-card-tag">번개장터가 가진 것</div>
+      <h3 class="problem-card-title">팬덤 실소비 전체를<br>반영하는 데이터셋</h3>
+      <p class="problem-card-desc">번개장터에는 국내외 팬덤의 스타굿즈(앨범, 포카 등) 실거래 데이터가 축적되어 있습니다. 안전결제 기반 실거래 완료 건 기준으로 집계되는 신뢰 가능한 데이터입니다.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-tag">기회</div>
+      <h3 class="problem-card-title">새로운 차트의<br>탄생 가능성</h3>
+      <p class="problem-card-desc">스트리밍이 측정하지 못하는 팬덤 실소비를 별도 지표로 구성하면, 기존 차트와 차별화된 새로운 차트 상품이 됩니다. 번개장터 데이터가 그 기반이 될 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DATA CREDIBILITY -->
+<section class="data-section">
+  <div class="section-label">Data Credibility</div>
+  <h2 class="section-title">신뢰할 수 있는<br>실거래 데이터</h2>
+  <div class="data-visual">
+    <div class="data-list">
+      <div class="data-item">
+        <div class="data-item-icon">🔐</div>
+        <div class="data-item-text">
+          <strong>안전결제 기반 집계</strong>
+          <span>에스크로 방식 — 결제 완료 + 배송 완료 기준으로만 집계</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">📊</div>
+        <div class="data-item-text">
+          <strong>실거래 완료 건 기준</strong>
+          <span>단순 조회·찜 아닌 실제 결제·수령 완료된 거래만 반영</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">🌏</div>
+        <div class="data-item-text">
+          <strong>국내 판매자 중심</strong>
+          <span>굿즈 등록은 국내 사용자만 가능 — 데이터 출처 명확</span>
+        </div>
+      </div>
+      <div class="data-item">
+        <div class="data-item-icon">🛡️</div>
+        <div class="data-item-text">
+          <strong>비정상 거래 모니터링</strong>
+          <span>플랫폼 단위 내부 모니터링으로 신뢰성 확보</span>
+        </div>
+      </div>
+    </div>
+    <div class="data-proof">
+      <div>
+        <div class="proof-title">글로벌 팬덤 투표 캠페인</div>
+        <div class="proof-big">2.9<span>M</span></div>
+        <div class="proof-sub">총 투표 수 — 14일, 222개국 참여<br>번개장터 글로벌 팬덤 동원력의 실증</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div>
+        <div class="proof-title">글로벌 캠페인 도달</div>
+        <div class="proof-big">7<span>M+</span></div>
+        <div class="proof-sub">단일 캠페인 방문자 수<br>K-POP 팬덤 글로벌 트래픽 실증</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div>
+        <div class="proof-title">참여 국가</div>
+        <div class="proof-big">222</div>
+        <div class="proof-sub">전 세계 팬덤이 번개장터를<br>K-POP 소비 플랫폼으로 인식</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHAT WE OFFER -->
+<section class="gap-section">
+  <div class="section-label">Partnership Value</div>
+  <h2 class="section-title">번개장터가 제공하는 것,<br>차트사가 얻는 것</h2>
+  <div class="gap-visual">
+    <div class="gap-col">
+      <div class="gap-col-tag">번개장터 제공</div>
+      <div class="gap-col-title">팬덤 실거래 데이터</div>
+      <ul class="gap-list">
+        <li>K-POP 앨범 · 포카 · 스타굿즈 거래 전체</li>
+        <li>국내외 팬덤 소비 패턴 (아티스트별 / 시기별)</li>
+        <li>220개국+ 글로벌 팬덤 구매 데이터</li>
+        <li>안전결제 기반 신뢰도 높은 실거래 기록</li>
+        <li>Q1 2026 글로벌 GMV 66.9억 / YoY +122%</li>
+      </ul>
+    </div>
+    <div class="gap-arrow">→</div>
+    <div class="gap-col right">
+      <div class="gap-col-tag">차트사 획득</div>
+      <div class="gap-col-title">차별화된 새로운 지표</div>
+      <ul class="gap-list">
+        <li>스트리밍 외 팬덤 실소비 반영 차트</li>
+        <li>기존 차트와 차별화된 신규 상품 가능성</li>
+        <li>글로벌 팬덤 기반 차트 신뢰도 강화</li>
+        <li>K-POP 소비 트렌드 선제적 포착</li>
+        <li>팬덤 커머스 연계 확장 가능성</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CAMPAIGN PROOF -->
+<section class="proof-section">
+  <div class="section-label">Proven Track Record</div>
+  <h2 class="section-title">글로벌 팬덤 동원,<br>이미 증명했습니다</h2>
+  <div class="campaign-grid">
+    <div class="campaign-card">
+      <div class="campaign-card-tag">Global Voting Campaign</div>
+      <div class="campaign-card-title">2025년을 빛낸 아티스트<br>글로벌 투표 캠페인</div>
+      <div class="campaign-metrics">
+        <div>
+          <div class="campaign-metric-num">2.9<span>M</span></div>
+          <div class="campaign-metric-label">총 투표 수</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">7<span>M+</span></div>
+          <div class="campaign-metric-label">총 방문자 수</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">14<span>일</span></div>
+          <div class="campaign-metric-label">캠페인 기간</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">222</div>
+          <div class="campaign-metric-label">참여 국가 수</div>
+        </div>
+      </div>
+    </div>
+    <div class="campaign-card">
+      <div class="campaign-card-tag">Global Promotion</div>
+      <div class="campaign-card-title">팬 참여형 드롭 이벤트<br>글로벌 번장 프로모션</div>
+      <div class="campaign-metrics">
+        <div>
+          <div class="campaign-metric-num">89<span>+</span></div>
+          <div class="campaign-metric-label">참여 국가</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">2900<span>+</span></div>
+          <div class="campaign-metric-label">팬 참여자 수</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">85<span>%</span></div>
+          <div class="campaign-metric-label">평균 판매율</div>
+        </div>
+        <div>
+          <div class="campaign-metric-num">22<span>초</span></div>
+          <div class="campaign-metric-label">고가 상품 판매 소요</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HOW WE WORK -->
+<section class="proposal-section">
+  <div class="section-label">Next Steps</div>
+  <h2 class="section-title">협업 진행 방식</h2>
+  <div class="proposal-steps">
+    <div class="step-card active">
+      <div class="step-num">01</div>
+      <div class="step-title">미팅 — 방향성 공유</div>
+      <div class="step-desc">양사 방향성과 데이터 활용 가능성에 대해 30분 내외 미팅으로 시작합니다. 구체적인 협업 구조는 논의를 통해 함께 설계합니다.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">파일럿 — 데이터 검증</div>
+      <div class="step-desc">데이터 범위 및 활용 방식 협의 후 파일럿 형태로 검증 운영합니다. 양사가 원하는 활용 방향을 구체화합니다.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">구조화 — 협업 모델 설계</div>
+      <div class="step-desc">파일럿 결과를 바탕으로 구체적인 협업 구조를 설계합니다. 양사에 최적화된 파트너십 모델을 완성합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="cta-section">
+  <div class="section-label">Let's Talk</div>
+  <h2 class="cta-title">
+    차트가 팬덤과<br>
+    <em>더 가까워질 수 있는</em><br>
+    방법을 제안드립니다.
+  </h2>
+  <p class="cta-sub">
+    스트리밍 너머, 팬덤이 실제로 소비하는 시장을 반영한 차트.<br>
+    번개장터 데이터로 그 가능성을 함께 탐색해보고 싶습니다.<br>
+    편하신 일정으로 연락 주시면 맞추겠습니다.
+  </p>
+  <div class="cta-contact">
+    <div class="cta-name">문혁진 · Hyukjin Dano Moon</div>
+    <div class="cta-info">Team Lead, Global Business Development · 번개장터</div>
+    <div class="cta-info">
+      <a href="mailto:dano.moon@bunjang.co.kr">dano.moon@bunjang.co.kr</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
